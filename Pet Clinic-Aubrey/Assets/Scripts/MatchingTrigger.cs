@@ -22,6 +22,7 @@ public class MatchingTrigger : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             matchingMinigame.SetActive(true);
+            Debug.Log(gameObject.name);
         }
     }
 }
