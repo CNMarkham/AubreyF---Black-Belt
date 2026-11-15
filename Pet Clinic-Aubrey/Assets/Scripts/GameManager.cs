@@ -16,10 +16,10 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         //if the owner's position is equal to the position at the desk, do _________________
-        if(owner.transform.position == deskfront.position)
-        {
+       // if(owner.transform.position == deskfront.position)
+      //  {
 
-        }
+        //}
     }
 
     void GenerateNewOwner()
