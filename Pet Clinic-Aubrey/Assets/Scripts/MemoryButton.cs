@@ -7,4 +7,5 @@ using UnityEngine.UI;
 public class MemoryButton : MonoBehaviour
 {
     public Button button;
+    public Color color;
 }

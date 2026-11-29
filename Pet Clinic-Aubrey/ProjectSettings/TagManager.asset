@@ -6,6 +6,11 @@ TagManager:
   tags:
   - Owner
   - Pet
+  - RedButton
+  - BlueButton
+  - YellowButton
+  - LightRedButton
+  - LighterRedButton
   layers:
   - Default
   - TransparentFX

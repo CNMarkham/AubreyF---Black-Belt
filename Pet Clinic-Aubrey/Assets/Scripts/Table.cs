@@ -7,6 +7,7 @@ public class Table : MonoBehaviour
 {
     public GameObject pet;
     public bool hasPet = false;
+    public MatchingTrigger matchingTrigger;
     public void PutPet(GameObject table)
     {
         //Makes table a parent
@@ -14,6 +15,7 @@ public class Table : MonoBehaviour
         //Takes position of pet to go to table.
         pet.transform.position = table.transform.position;
         hasPet = true;
+        matchingTrigger.petReady = true;
     }
     private void OnTriggerEnter(Collider collision)
     {
