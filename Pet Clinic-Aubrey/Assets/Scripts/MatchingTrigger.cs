@@ -6,7 +6,6 @@ using UnityEngine;
 public class MatchingTrigger : MonoBehaviour
 {
     public GameObject matchingMinigame;
-    public GameObject matchingMinigameHard;
     public bool petReady;
     // Start is called before the first frame update
     void Start()
@@ -24,8 +23,8 @@ public class MatchingTrigger : MonoBehaviour
         if (collision.gameObject.CompareTag("Player") && petReady)
         {
             matchingMinigame.SetActive(true);
-            matchingMinigameHard.SetActive(true);
             Debug.Log(gameObject.name);
         }
     }
+
 }

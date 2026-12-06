@@ -8,7 +8,9 @@ public class MatchingScript : MonoBehaviour
     public List<MemoryButton> buttons = new List<MemoryButton>();
     private List<Color> buttonColours = new List<Color>() { Color.red, Color.red, Color.blue, Color.blue, Color.yellow, Color.yellow };
     public MemoryButton firstSelection;
-
+    public int points = 3;
+    public GameObject itemPrefab;
+    public Transform playerHand;
     private void Start()
     {
         Shuffle();
@@ -49,10 +51,55 @@ public class MatchingScript : MonoBehaviour
             firstSelection.gameObject.SetActive(false);
             firstSelection = null;
             thisButton.gameObject.SetActive(false);
+            points--;
         }
         else
         {
            firstSelection = null;
         }
+
+        if(points == 0)
+        {
+            GiveMedicine();
+            Debug.Log("You Win!");
+        }
+    }
+
+    public void ResetGame()
+    {
+        firstSelection = null;
+        points = 3;
+        Shuffle();
+
+
+
+
+    }
+    //when the player clicks the reset button, it will call this function to reset the game.
+    public void ResetButtonClicked()
+    {
+        ResetGame();
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            ResetGame();
+        }
+    }
+
+    //give medicine to player when they win the game
+    public void GiveMedicine()
+    {
+        //instantiate medicine prefab and set its position to the player's hand and parent to the players hand
+        GameObject medicine = Instantiate(itemPrefab, playerHand.position, playerHand.rotation);
+        medicine.transform.SetParent(playerHand);
+
+        Debug.Log("medicine given");
     }
 }
+
+
+
+
